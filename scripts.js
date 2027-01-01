@@ -30,7 +30,7 @@ prevButton.onclick = () => {
     let itemOld = container.querySelector('.list .item.active')
     itemOld.classList.remove('active')
 
-    active = active + 1 > lastPosition ? 0 : active + 1
+    active = active - 1 < 0 ? lastPosition : active - 1
     items[active].classList.add('active')
 
     let dotsOld = indicators.querySelector('ul li.active')
@@ -39,3 +39,10 @@ prevButton.onclick = () => {
 
     indicators.querySelector('.number').innerHTML = String(active + 1).padStart(2, '0')
 }
+
+let buttons = document.querySelectorAll('.information')
+    buttons.forEach((button) => {
+    button.onclick = () => {
+    button.textContent = button.textContent.trim() == 'Saiba Mais' ? 'Compra Agora!' : 'Saiba Mais'
+    }
+})
